@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Infrastructure: concrete adapters (local LLM, WhatsApp HTTP, financial DB HTTP, storage, queue). -->
+  <ItemGroup>
+    <ProjectReference Include="..\FinanceAgent.Application\FinanceAgent.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="LLamaSharp" />
+    <!-- Both native backends ship; LLamaSharp picks one at startup (see LlamaNativeBootstrapper). -->
+    <PackageReference Include="LLamaSharp.Backend.Cpu" />
+    <PackageReference Include="LLamaSharp.Backend.Vulkan" />
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FinanceAgent.Tests" />
+    <InternalsVisibleTo Include="FinanceAgent.Benchmark" />
+  </ItemGroup>
+</Project>

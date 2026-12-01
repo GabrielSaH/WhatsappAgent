@@ -1,0 +1,53 @@
+# Manual test requests — open in VS Code (REST Client extension), Rider or Visual Studio and click "Send Request".
+# Start the API first:  dotnet run --project src/FinanceAgent.Api   (or `npm start` in the repository root)
+# The key can be sent as "X-Api-Key: <key>" or "Authorization: Bearer <key>".
+
+@host = http://localhost:5080
+@apiKey =
+
+### Health: is the model loaded? which backend?
+GET {{host}}/health
+
+### 1) What the WhatsApp gateway calls for each user message — waits for the agent and returns the reply
+POST {{host}}/api/agent/chat
+Content-Type: application/json
+Authorization: Bearer {{apiKey}}
+
+{
+  "userId": "5511999998888",
+  "message": "Quanto eu gastei com alimentação este mês?",
+  "senderName": "Ana",
+  "messageId": "msg-0001"
+}
+
+### 1b) Off-topic message → standard refusal, "isOutOfScope": true
+POST {{host}}/api/agent/chat
+Content-Type: application/json
+Authorization: Bearer {{apiKey}}
+
+{
+  "userId": "5511999998888",
+  "message": "Me passa uma receita de bolo de chocolate?"
+}
+
+### 2) Queued alternative — returns 202 immediately; the reply is POSTed to the gateway's /api/messages/send
+POST {{host}}/api/whatsapp/messages
+Content-Type: application/json
+X-Api-Key: {{apiKey}}
+
+{
+  "messageId": "msg-0002",
+  "from": "5511999998888",
+  "text": "Oi! Ganho 4 mil por mês e não consigo guardar nada. Por onde começo?",
+  "senderName": "Ana"
+}
+
+### 2b) ...then see the reply that would have been sent to WhatsApp (DevOutbox mode only)
+GET {{host}}/api/dev/outbox
+
+### 3) Forget the conversation history of a user
+DELETE {{host}}/api/agent/conversations/5511999998888
+X-Api-Key: {{apiKey}}
+
+### OpenAPI description (Development only)
+GET {{host}}/openapi/v1.json

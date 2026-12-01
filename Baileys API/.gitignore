@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+# WhatsApp session keys: anyone with these files can use the linked account
+auth_state/
+auth/

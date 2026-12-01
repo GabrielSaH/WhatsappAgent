@@ -1,0 +1,69 @@
+{
+  "default": {
+    "currency": "BRL",
+    "accounts": [
+      { "name": "Conta corrente", "type": "corrente", "balance": 1850.40 },
+      { "name": "Poupança", "type": "poupança", "balance": 3200.00 }
+    ],
+    "currentMonth": {
+      "income": 5200.00,
+      "expenses": 4310.75,
+      "expensesByCategory": {
+        "Moradia": 1600.00,
+        "Alimentação": 1120.35,
+        "Transporte": 480.00,
+        "Lazer": 610.40,
+        "Assinaturas": 150.00,
+        "Saúde": 350.00
+      }
+    },
+    "budgets": [
+      { "category": "Alimentação", "limit": 1000.00, "spent": 1120.35 },
+      { "category": "Lazer", "limit": 500.00, "spent": 610.40 },
+      { "category": "Transporte", "limit": 600.00, "spent": 480.00 }
+    ],
+    "goals": [
+      { "name": "Reserva de emergência", "targetAmount": 15000.00, "currentAmount": 3200.00, "deadline": "2027-12-01" }
+    ],
+    "investments": [
+      { "name": "Tesouro Selic", "type": "Tesouro Direto", "currentValue": 2000.00 }
+    ],
+    "debts": [
+      { "name": "Cartão de crédito (rotativo)", "outstandingBalance": 2400.00, "monthlyInterestRate": 12.5, "monthlyPayment": 300.00 }
+    ],
+    "recentTransactions": [
+      { "date": "2026-11-20", "description": "Streaming", "category": "Assinaturas", "amount": -55.90 },
+      { "date": "2026-11-18", "description": "Farmácia", "category": "Saúde", "amount": -127.30 },
+      { "date": "2026-11-15", "description": "Restaurante", "category": "Lazer", "amount": -189.00 },
+      { "date": "2026-11-12", "description": "Aplicativo de transporte", "category": "Transporte", "amount": -86.50 },
+      { "date": "2026-11-08", "description": "Supermercado", "category": "Alimentação", "amount": -412.90 },
+      { "date": "2026-11-05", "description": "Aluguel", "category": "Moradia", "amount": -1600.00 },
+      { "date": "2026-11-01", "description": "Salário", "category": "Receita", "amount": 5200.00 }
+    ],
+    "market": { "selicAnnual": 15.0, "cdiAnnual": 14.9, "savingsAnnual": 8.3, "inflationIpca12Months": 4.7 }
+  },
+
+  "5511999998888": {
+    "currency": "BRL",
+    "accounts": [
+      { "name": "Conta corrente", "type": "corrente", "balance": 4200.00 }
+    ],
+    "currentMonth": {
+      "income": 8000.00,
+      "expenses": 5100.00,
+      "expensesByCategory": { "Moradia": 2500.00, "Alimentação": 1400.00, "Transporte": 700.00, "Lazer": 500.00 }
+    },
+    "budgets": [],
+    "goals": [
+      { "name": "Viagem", "targetAmount": 12000.00, "currentAmount": 9000.00, "deadline": "2027-07-01" }
+    ],
+    "investments": [
+      { "name": "CDB liquidez diária", "type": "CDB", "currentValue": 25000.00 }
+    ],
+    "debts": [],
+    "recentTransactions": [
+      { "date": "2026-11-02", "description": "Salário", "category": "Receita", "amount": 8000.00 }
+    ],
+    "market": { "selicAnnual": 15.0, "cdiAnnual": 14.9, "savingsAnnual": 8.3, "inflationIpca12Months": 4.7 }
+  }
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Api: ASP.NET Core host. Composition root + HTTP endpoints + background worker. -->
+  <ItemGroup>
+    <ProjectReference Include="..\FinanceAgent.Infrastructure\FinanceAgent.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="FinanceAgent.Tests" />
+  </ItemGroup>
+</Project>

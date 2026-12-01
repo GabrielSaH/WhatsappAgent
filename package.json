@@ -1,0 +1,14 @@
+{
+  "name": "fintech-tcc",
+  "private": true,
+  "description": "Starts the WhatsApp gateway (Baileys API) and the FinanceAgent API together, configured from the root .env",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "mock-db": "node tools/mock-db-api/server.mjs",
+    "test": "cd \"Agent API\" && dotnet test && cd \"../Baileys API\" && npm run typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

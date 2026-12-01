@@ -1,0 +1,15 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+
+# Downloaded LLM weights (GBs) — fetch with ./scripts/download-model.sh
+models/*.gguf
+models/*.part
+
+# Local secrets
+appsettings.*.local.json
+.env

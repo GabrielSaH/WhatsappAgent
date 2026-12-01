@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FinanceAgent.Api/FinanceAgent.Api.csproj" />
+    <Project Path="src/FinanceAgent.Application/FinanceAgent.Application.csproj" />
+    <Project Path="src/FinanceAgent.Domain/FinanceAgent.Domain.csproj" />
+    <Project Path="src/FinanceAgent.Infrastructure/FinanceAgent.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FinanceAgent.Tests/FinanceAgent.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FinanceAgent.Benchmark/FinanceAgent.Benchmark.csproj" />
+  </Folder>
+</Solution>

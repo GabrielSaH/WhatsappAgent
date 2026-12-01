@@ -1,0 +1,18 @@
+services:
+  whatsapp-bot:
+    build: .
+    container_name: whatsapp-bot-gateway
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      # Must be writable by uid 1000 (the container's "node" user). Create it before the
+      # first `docker compose up` (mkdir -p auth_state), otherwise Docker creates it as root.
+      - ./auth_state:/app/auth_state
+    environment:
+      - PORT=3000
+      - AUTH_DIR=/app/auth_state
+      # Overrides the value from .env when the agent runs in the same Docker network.
+      # - AI_API_URL=http://finance-agent:5080/api/agent

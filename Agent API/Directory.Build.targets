@@ -1,0 +1,17 @@
+<Project>
+  <!--
+    Microsoft.Extensions.Http.Resilience depends on Microsoft.Extensions.Telemetry.Abstractions, which ships its own
+    [LoggerMessage] source generator (Microsoft.Gen.Logging) meant to REPLACE the standard one. In ASP.NET Core
+    projects the standard generator also comes from the shared framework, both run, and the build fails with CS0757
+    ("partial method has multiple implementing declarations"). Keep the standard generator everywhere instead.
+  -->
+  <PropertyGroup>
+    <DisableMicrosoftExtensionsLoggingSourceGenerator>false</DisableMicrosoftExtensionsLoggingSourceGenerator>
+  </PropertyGroup>
+
+  <Target Name="UseStandardLoggingGeneratorOnly" AfterTargets="ResolveReferences;RemoveDuplicateAnalyzers" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'Microsoft.Gen.Logging'" />
+    </ItemGroup>
+  </Target>
+</Project>
